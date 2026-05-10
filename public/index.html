@@ -4,28 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syslog Translator</title>
+<meta name="description" content="Syslog-Zeilen einfügen — Tool zerlegt sie in Bestandteile und erklärt sie auf Deutsch.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>Syslog Translator</h1>
-  <p class="sub">Syslog-Zeilen einfügen — bekommst sie zerlegt und auf Deutsch erklärt.</p>
+  <p class="sub">Syslog-Zeilen einfügen — bekommst sie zerlegt und auf Deutsch erklärt. Läuft komplett im Browser.</p>
 </header>
 
 <main>
   <section class="input-card">
     <label for="input">Syslog-Eingabe (eine Zeile pro Eintrag)</label>
-    <textarea id="input" rows="8" placeholder="z. B. &lt;34&gt;Oct 11 22:14:15 mymachine sshd[1234]: Failed password for root from 192.168.1.5 port 22"></textarea>
+    <textarea id="input" rows="8" spellcheck="false" placeholder="z. B. &lt;34&gt;Oct 11 22:14:15 mymachine sshd[1234]: Failed password for root from 192.168.1.5 port 22"></textarea>
     <div class="actions">
       <button id="translate-btn" type="button">Übersetzen</button>
       <button id="example-btn" type="button" class="ghost">Beispiele einfügen</button>
       <button id="clear-btn" type="button" class="ghost">Leeren</button>
     </div>
+    <p class="hint">Tipp: <kbd>Ctrl/Cmd</kbd>+<kbd>Enter</kbd> zum Übersetzen.</p>
   </section>
 
   <section id="results"></section>
 </main>
 
+<footer>
+  <p>Statisches Tool — keine Daten verlassen den Browser.</p>
+</footer>
+
+<script src="translator.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
