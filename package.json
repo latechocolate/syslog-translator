@@ -1,0 +1,12 @@
+{
+  "name": "syslog-translator",
+  "version": "1.0.0",
+  "description": "Webapp die Syslog-Messages in Klartext übersetzt",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
