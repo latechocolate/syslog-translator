@@ -22,39 +22,101 @@ Die Übersetzung läuft **komplett im Browser** — keine Daten verlassen den Cl
 
 ## Stack
 
-`public/translator.js` ist ein UMD-Modul, das im Browser **und** in Node läuft.
-`server.js` ist ein optionaler Express-Wrapper für lokale Nutzung mit JSON-API.
+- `public/translator.js` — UMD-Modul, läuft im Browser **und** in Node
+- `public/index.html`, `public/app.js`, `public/style.css` — Frontend
+- `server.js` — optionaler Express-Wrapper für lokale Nutzung mit JSON-API
 
-## Lokal starten (mit Server)
+Keine Build-Pipeline, keine Frameworks, keine externen Abhängigkeiten im Frontend.
+
+## Projektstruktur
+
+```
+syslog-translator/
+├── public/             ← komplettes statisches Frontend
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js
+│   └── translator.js   ← läuft auch unter Node
+├── server.js           ← optional: lokaler Express-Server + JSON-API
+├── package.json
+└── README.md
+```
+
+## Lokal nutzen
+
+### Variante A — direkt im Browser öffnen
+
+`public/index.html` einfach im Browser öffnen. Funktioniert ohne Server.
+
+### Variante B — mit Node-Server (inkl. JSON-API)
 
 ```bash
 npm install
-npm start          # Port 8095 (per PORT-Env überschreibbar)
+npm start          # Standard-Port: 8095, per PORT-Env überschreibbar
 ```
 
-API: `POST /api/translate` mit `{ "input": "<syslog-zeilen>" }` → JSON.
+JSON-API:
 
-## Hostinger / Static-Hosting Deployment
+```http
+POST /api/translate
+Content-Type: application/json
 
-Da die Übersetzung clientseitig läuft, reicht **reines Webhosting** —
-kein Node.js, kein VPS, keine Datenbank.
+{ "input": "<34>Oct 11 22:14:15 host sshd[1234]: Failed password ..." }
+```
 
-1. Im Hostinger-Panel → **Dateiverwaltung** öffnen
-2. In das `public_html`-Verzeichnis (oder eine Subdomain) wechseln
-3. **Inhalt** des Ordners `public/` hochladen — also die Dateien:
-   - `index.html`
-   - `style.css`
-   - `app.js`
-   - `translator.js`
-4. Im Browser die Domain aufrufen — fertig
+## Deployment als statische Website
 
-> Lade nur den **Inhalt** von `public/` hoch, nicht den Ordner selbst,
-> damit `index.html` direkt im Webroot liegt.
+Da die Übersetzung clientseitig läuft, reicht **jedes Webhosting**, das
+statische Dateien ausliefern kann — kein Node.js, kein PHP, keine Datenbank.
 
-Alternativ via SFTP/SSH:
+Hochzuladen ist immer der **Inhalt** von `public/`:
+
+```
+index.html
+style.css
+app.js
+translator.js
+```
+
+> Wichtig: nicht den Ordner `public/` selbst, sondern dessen Dateien — damit
+> `index.html` direkt im Webroot liegt.
+
+### Beispiele
+
+**Klassisches Webhosting (Hostinger, Netcup, IONOS, All-Inkl, Strato, …)**
+
+Im Hosting-Panel die Dateiverwaltung öffnen und die vier Dateien in
+`public_html/` (oder den Subdomain-Webroot) hochladen — fertig.
+
+**Per SFTP/SSH:**
 
 ```bash
-scp public/* USER@HOST:~/public_html/
+scp public/* USER@HOST:/pfad/zum/webroot/
+```
+
+oder mit `rsync`:
+
+```bash
+rsync -av public/ USER@HOST:/pfad/zum/webroot/
+```
+
+**GitHub Pages**
+
+`public/`-Ordner pushen und in den Repo-Settings unter *Pages* als Quelle
+auswählen, oder den Inhalt von `public/` ins Repo-Root verschieben.
+
+**Netlify / Vercel / Cloudflare Pages**
+
+Repo verbinden, **Publish directory** auf `public` setzen, Build-Command leer
+lassen.
+
+**Lokal mit beliebigem Mini-Webserver:**
+
+```bash
+cd public
+python3 -m http.server 8000
+# oder
+npx serve .
 ```
 
 ## Eigene Regeln hinzufügen
@@ -74,3 +136,7 @@ Erkennungsregeln stehen in `public/translator.js` als Array `RULES`. Pro Eintrag
 ```
 
 Detail-Felder erscheinen automatisch als Tabelle in der UI.
+
+## Lizenz
+
+MIT — frei nutzbar, nutze es wie du willst.
